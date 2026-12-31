@@ -1,0 +1,39 @@
+# Render Blueprint: backend (Docker) + PostgreSQL + frontend (static site).
+# Deploy from the Render dashboard: New -> Blueprint -> pick this repo.
+databases:
+  - name: assistant-db
+    plan: free
+    region: frankfurt
+
+services:
+  - type: web
+    name: ai-assistant-backend
+    runtime: docker
+    region: frankfurt
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: assistant-db
+          property: connectionString
+      # You set these in the dashboard during blueprint creation.
+      - key: APP_ACCESS_TOKEN
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+
+  - type: web
+    name: ai-assistant-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      # Set to the backend URL, e.g. https://ai-assistant-backend.onrender.com
+      - key: VITE_API_URL
+        sync: false

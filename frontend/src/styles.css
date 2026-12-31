@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, "Segoe UI", Tahoma, sans-serif; background: #0f172a; color: #e2e8f0; }
+.layout { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+header h1 { margin: 0 0 4px; font-size: 28px; }
+header p { margin: 0; color: #94a3b8; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0; }
+.card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 14px; text-align: center; }
+.card strong { display: block; font-size: 26px; color: #38bdf8; }
+.card span { color: #94a3b8; font-size: 13px; }
+.grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; align-items: start; }
+.panel { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 16px; margin-bottom: 16px; }
+.panel h2 { margin-top: 0; font-size: 17px; }
+.messages { display: flex; flex-direction: column; gap: 8px; min-height: 260px; max-height: 420px; overflow-y: auto; }
+.bubble { padding: 10px 14px; border-radius: 14px; max-width: 85%; white-space: pre-wrap; line-height: 1.6; }
+.bubble.user { background: #0369a1; align-self: flex-start; }
+.bubble.assistant { background: #334155; align-self: flex-end; }
+.composer { display: flex; gap: 8px; margin-top: 14px; }
+.composer input { flex: 1; padding: 11px 14px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: inherit; }
+.composer button { padding: 11px 22px; border: 0; border-radius: 10px; background: #0284c7; color: white; cursor: pointer; font-weight: 600; }
+.task { display: flex; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid #334155; cursor: pointer; }
+.task.done { text-decoration: line-through; color: #94a3b8; }
+.task-title { flex: 1; }
+.badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.badge.high { background: #7f1d1d; color: #fecaca; }
+.badge.low { background: #334155; color: #cbd5e1; }
+.badge.due { background: #164e63; color: #a5f3fc; }
+.badge.overdue { background: #991b1b; color: #fee2e2; font-weight: 700; }
+.memory { margin: 6px 0; line-height: 1.6; }
+.muted { color: #94a3b8; }
+.error { background: #7f1d1d; padding: 10px 14px; border-radius: 10px; }
+@media (max-width: 760px) { .grid, .stats { grid-template-columns: 1fr 1fr; } .grid { grid-template-columns: 1fr; } }
